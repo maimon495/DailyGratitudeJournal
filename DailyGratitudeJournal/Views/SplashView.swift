@@ -77,12 +77,12 @@ struct SplashView: View {
 
                 // App Title
                 VStack(spacing: 8) {
-                    Text("Daily Gratitude")
-                        .font(.system(size: 32, weight: .light, design: .serif))
+                    Text("Quill")
+                        .font(.system(size: 36, weight: .medium, design: .serif))
                         .foregroundStyle(JournalTheme.inkNavy)
 
-                    Text("Journal")
-                        .font(.system(size: 36, weight: .medium, design: .serif))
+                    Text("Gratitude Journal")
+                        .font(.system(size: 20, weight: .light, design: .serif))
                         .foregroundStyle(JournalTheme.inkNavy)
                 }
                 .opacity(showTitle ? 1 : 0)
