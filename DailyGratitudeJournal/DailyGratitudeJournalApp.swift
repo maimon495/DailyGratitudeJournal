@@ -18,7 +18,7 @@ struct DailyGratitudeJournalApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     var sharedModelContainer: ModelContainer = {
-        let schema = Schema([GratitudeEntry.self])
+        let schema = Schema([GratitudeEntry.self, WorryEntry.self])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
         do {

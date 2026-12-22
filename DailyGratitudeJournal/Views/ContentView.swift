@@ -62,6 +62,11 @@ struct ContentView: View {
                     Label("Journal", systemImage: "book.fill")
                 }
 
+            WorryLogView()
+                .tabItem {
+                    Label("Worries", systemImage: "moon.stars.fill")
+                }
+
             OnThisDayView()
                 .tabItem {
                     Label("Memories", systemImage: "sparkles")
@@ -78,6 +83,6 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
-        .modelContainer(for: GratitudeEntry.self, inMemory: true)
+        .modelContainer(for: [GratitudeEntry.self, WorryEntry.self], inMemory: true)
         .environmentObject(NotificationManager.shared)
 }

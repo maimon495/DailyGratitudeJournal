@@ -104,6 +104,49 @@ final class NotificationManager: ObservableObject {
         )
     }
 
+    // MARK: - Worry follow-ups
+
+    /// One gentle follow-up per worry, keyed to the worry's UUID so it can be
+    /// cancelled when the worry is closed or deleted. Never badged: an open
+    /// worry is not a task nagging for attention.
+    private func worryFollowUpIdentifier(for worry: WorryEntry) -> String {
+        "worryFollowUp-\(worry.id.uuidString)"
+    }
+
+    func scheduleWorryFollowUp(for worry: WorryEntry) async {
+        guard notificationsEnabled, isAuthorized else { return }
+        guard worry.followUpDate > .now else { return }
+
+        let content = UNMutableNotificationContent()
+        content.title = "A worry you put down"
+        content.body = "A few days ago you wrote a worry down in Quill. What actually happened?"
+        content.sound = .default
+
+        let components = Calendar.current.dateComponents(
+            [.year, .month, .day, .hour, .minute],
+            from: worry.followUpDate
+        )
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+
+        let request = UNNotificationRequest(
+            identifier: worryFollowUpIdentifier(for: worry),
+            content: content,
+            trigger: trigger
+        )
+
+        do {
+            try await UNUserNotificationCenter.current().add(request)
+        } catch {
+            print("Error scheduling worry follow-up: \(error)")
+        }
+    }
+
+    func cancelWorryFollowUp(for worry: WorryEntry) {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(
+            withIdentifiers: [worryFollowUpIdentifier(for: worry)]
+        )
+    }
+
     func clearBadge() {
         UNUserNotificationCenter.current().setBadgeCount(0)
     }
