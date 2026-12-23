@@ -16,6 +16,7 @@
 		A1000007001 /* GratitudeEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000007000 /* GratitudeEntry.swift */; };
 		A1000008001 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000008000 /* NotificationManager.swift */; };
 		A1000010001 /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000010000 /* EntryDetailView.swift */; };
+		A1000020001 /* ShareCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000020000 /* ShareCardView.swift */; };
 		A1000011001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000011000 /* Assets.xcassets */; };
 		A1000012001 /* InkColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000012000 /* InkColor.swift */; };
 		A1000013001 /* JournalTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000013000 /* JournalTheme.swift */; };
@@ -53,6 +54,7 @@
 		A1000007000 /* GratitudeEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GratitudeEntry.swift; sourceTree = "<group>"; };
 		A1000008000 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		A1000010000 /* EntryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryDetailView.swift; sourceTree = "<group>"; };
+		A1000020000 /* ShareCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCardView.swift; sourceTree = "<group>"; };
 		A1000011000 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1000012000 /* InkColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InkColor.swift; sourceTree = "<group>"; };
 		A1000013000 /* JournalTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalTheme.swift; sourceTree = "<group>"; };
@@ -169,6 +171,7 @@
 				E806C6962F3D31EF00BE927B /* WeeklyJournalPageView.swift */,
 				E806C6972F3D31EF00BE927B /* WeeklyJournalView.swift */,
 				A1000010000 /* EntryDetailView.swift */,
+				A1000020000 /* ShareCardView.swift */,
 				A1000013000 /* JournalTheme.swift */,
 				A1000014000 /* InkColorPicker.swift */,
 				AD00000005000 /* BannerAdView.swift */,
@@ -269,6 +272,7 @@
 				A1000007001 /* GratitudeEntry.swift in Sources */,
 				A1000008001 /* NotificationManager.swift in Sources */,
 				A1000010001 /* EntryDetailView.swift in Sources */,
+				A1000020001 /* ShareCardView.swift in Sources */,
 				A1000012001 /* InkColor.swift in Sources */,
 				A1000013001 /* JournalTheme.swift in Sources */,
 				A1000014001 /* InkColorPicker.swift in Sources */,
@@ -416,7 +420,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = DailyGratitudeJournal/DailyGratitudeJournalRelease.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = F669HYU266;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -430,7 +434,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.brianherz.DailyGratitudeJournal;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -446,7 +450,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = DailyGratitudeJournal/DailyGratitudeJournalRelease.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 18;
+				CURRENT_PROJECT_VERSION = 19;
 				DEVELOPMENT_TEAM = F669HYU266;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -460,7 +464,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.brianherz.DailyGratitudeJournal;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

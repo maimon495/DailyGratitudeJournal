@@ -8,6 +8,16 @@ struct OnThisDayView: View {
         GratitudeEntry.onThisDayEntries(from: entries)
     }
 
+    @State private var showingMilestoneCard = false
+
+    private var streak: Int {
+        GratitudeEntry.calculateStreak(from: entries)
+    }
+
+    private var milestone: Int? {
+        MilestoneCardView.milestone(for: streak)
+    }
+
     private var todayFormatted: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMM d"
@@ -27,6 +37,24 @@ struct OnThisDayView: View {
             .navigationTitle("Memories")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(JournalTheme.warmWhite, for: .navigationBar)
+            .toolbar {
+                if let milestone {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showingMilestoneCard = true
+                        } label: {
+                            Label("\(milestone) day milestone", systemImage: "square.and.arrow.up")
+                                .font(JournalTheme.serifFont(size: 16))
+                                .foregroundStyle(JournalTheme.goldAccent)
+                        }
+                    }
+                }
+            }
+            .sheet(isPresented: $showingMilestoneCard) {
+                if let milestone {
+                    ShareCardEditorView(milestone: milestone)
+                }
+            }
         }
     }
 

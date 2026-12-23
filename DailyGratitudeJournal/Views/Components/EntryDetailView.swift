@@ -11,6 +11,7 @@ struct EntryDetailView: View {
     @State private var editedInkColor: InkColor = .stormyGrey
     @State private var editedFont: JournalFont = .classicSerif
     @State private var showingDeleteConfirmation = false
+    @State private var showingShareCard = false
 
     // Read-only mode: saved entries cannot be edited (like writing in pen)
     private var isReadOnly: Bool {
@@ -67,6 +68,12 @@ struct EntryDetailView: View {
                             }
                         }
 
+                        Button {
+                            showingShareCard = true
+                        } label: {
+                            Label("Share Card", systemImage: "square.and.arrow.up")
+                        }
+
                         Button(role: .destructive) {
                             showingDeleteConfirmation = true
                         } label: {
@@ -78,6 +85,9 @@ struct EntryDetailView: View {
                             .foregroundStyle(JournalTheme.goldAccent)
                     }
                 }
+            }
+            .sheet(isPresented: $showingShareCard) {
+                ShareCardEditorView(entry: entry)
             }
             .confirmationDialog(
                 "Delete Entry",
