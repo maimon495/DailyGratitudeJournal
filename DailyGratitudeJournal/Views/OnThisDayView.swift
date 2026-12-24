@@ -3,6 +3,11 @@ import SwiftData
 
 struct OnThisDayView: View {
     @Query(sort: \GratitudeEntry.date, order: .reverse) private var entries: [GratitudeEntry]
+    @Query(sort: \WorryEntry.createdAt, order: .reverse) private var worries: [WorryEntry]
+
+    private var closedWorryCount: Int {
+        worries.filter { $0.isClosed }.count
+    }
 
     private var onThisDayEntries: [GratitudeEntry] {
         GratitudeEntry.onThisDayEntries(from: entries)
@@ -122,6 +127,14 @@ struct OnThisDayView: View {
                     MemoryCard(entry: entry)
                 }
 
+                if closedWorryCount > 0 {
+                    Text("\(closedWorryCount) \(closedWorryCount == 1 ? "worry" : "worries") written down and put to rest in the Worries tab.")
+                        .font(JournalTheme.journalCaption)
+                        .foregroundStyle(JournalTheme.inkCharcoal.opacity(0.6))
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                }
+
                 Spacer(minLength: 60)
             }
             .padding(.horizontal, JournalTheme.pageMargin)
@@ -221,5 +234,5 @@ struct MemoryCard: View {
 
 #Preview {
     OnThisDayView()
-        .modelContainer(for: GratitudeEntry.self, inMemory: true)
+        .modelContainer(for: [GratitudeEntry.self, WorryEntry.self], inMemory: true)
 }

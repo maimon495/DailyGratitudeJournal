@@ -18,6 +18,7 @@ struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @ObservedObject private var consentManager = ConsentManager.shared
     @Query(sort: \GratitudeEntry.date, order: .reverse) private var entries: [GratitudeEntry]
+    @Query(sort: \WorryEntry.createdAt, order: .reverse) private var worries: [WorryEntry]
 
     @State private var showingNotificationAlert = false
     @State private var showingDeleteAccountAlert = false
@@ -272,6 +273,30 @@ struct SettingsView: View {
                         .shadow(color: .black.opacity(0.04), radius: 6, y: 3)
                     }
 
+                    // A Note on Quill Section (journaling, not medical advice)
+                    VStack(alignment: .leading, spacing: 16) {
+                        SectionTitle(title: "A Note on Quill")
+
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Quill is a journaling app for self-reflection. It is not a medical app, and it does not diagnose, treat or prevent any condition.")
+                                .font(JournalTheme.journalBody)
+                                .foregroundStyle(JournalTheme.inkCharcoal)
+
+                            Link("In crisis? Call or text 988 (US Suicide and Crisis Lifeline)", destination: URL(string: "tel:988")!)
+                                .font(JournalTheme.serifFont(size: 16))
+                                .foregroundStyle(JournalTheme.goldAccent)
+                        }
+                        .padding()
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(JournalTheme.cream)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(JournalTheme.goldAccent.opacity(0.2), lineWidth: 1)
+                        )
+                        .shadow(color: .black.opacity(0.04), radius: 6, y: 3)
+                    }
+
                     // About Section
                     VStack(alignment: .leading, spacing: 16) {
                         SectionTitle(title: "About")
@@ -396,6 +421,10 @@ struct SettingsView: View {
         for entry in entries {
             modelContext.delete(entry)
         }
+        for worry in worries {
+            notificationManager.cancelWorryFollowUp(for: worry)
+            modelContext.delete(worry)
+        }
         try? modelContext.save()
     }
 
@@ -470,7 +499,7 @@ struct JournalStatRow: View {
 
 #Preview {
     SettingsView()
-        .modelContainer(for: GratitudeEntry.self, inMemory: true)
+        .modelContainer(for: [GratitudeEntry.self, WorryEntry.self], inMemory: true)
         .environmentObject(NotificationManager.shared)
         .environmentObject(AuthService.shared)
 }
