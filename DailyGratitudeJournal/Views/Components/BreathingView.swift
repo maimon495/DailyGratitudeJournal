@@ -10,7 +10,7 @@ struct BreathingView: View {
         case inhale = "Breathe in"
         case holdAfterInhale = "Hold"
         case exhale = "Breathe out"
-        case holdAfterExhale = "Hold"
+        case holdAfterExhale = "Rest"
 
         var duration: TimeInterval { 4 }
     }
